@@ -1,0 +1,36 @@
+# Spring configuration for distributor service
+server:
+  port: 8002
+
+spring:
+  application:
+    name: clipmachine-distributor
+  
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASS:guest}
+
+# TikTok API
+tiktok:
+  client-id: ${TIKTOK_CLIENT_ID:}
+  client-secret: ${TIKTOK_CLIENT_SECRET:}
+
+# YouTube API  
+youtube:
+  api-key: ${YOUTUBE_API_KEY:}
+  client-id: ${YOUTUBE_CLIENT_ID:}
+  client-secret: ${YOUTUBE_CLIENT_SECRET:}
+
+# Upload settings
+upload:
+  max-concurrent: 6
+  retry-attempts: 3
+  retry-delay-ms: 1000
+  
+# Logging
+logging:
+  level:
+    root: INFO
+    com.clipmachine: DEBUG

@@ -1,0 +1,98 @@
+# Prometheus AlertManager Configuration
+# Alerts for Stream Clip Machine
+
+groups:
+  - name: clipmachine_critical
+    interval: 30s
+    rules:
+      # No clips processed in 10 minutes
+      - alert: NoClipsProcessed
+        expr: increase(clipmachine_clips_processed_total[10m]) == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "No clips being processed"
+          description: "No clips have been processed in the last 10 minutes. Check video processor service."
+
+      # Upload failure rate above 20%
+      - alert: HighUploadFailureRate
+        expr: |
+          sum(rate(clipmachine_clips_uploaded_total{status="failure"}[5m])) /
+          sum(rate(clipmachine_clips_uploaded_total[5m])) > 0.2
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High upload failure rate"
+          description: "Upload failure rate is above 20%. Check API credentials and rate limits."
+
+      # Pipeline latency too high (>60s)
+      - alert: HighPipelineLatency
+        expr: histogram_quantile(0.95, rate(clipmachine_end_to_end_seconds_bucket[5m])) > 60
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Pipeline latency exceeded 60s"
+          description: "95th percentile of end-to-end latency is above 60 seconds."
+
+      # No active streams when expected
+      - alert: NoActiveStreams
+        expr: clipmachine_active_streams == 0
+        for: 30m
+        labels:
+          severity: warning
+        annotations:
+          summary: "No active streams being watched"
+          description: "No streams are currently being watched. Check schedule tracker."
+
+  - name: clipmachine_errors
+    interval: 30s
+    rules:
+      # Error rate spike
+      - alert: ErrorRateSpike
+        expr: increase(clipmachine_errors_total[5m]) > 10
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Error rate spike detected"
+          description: "More than 10 errors in the last 5 minutes. Check logs."
+
+      # Queue backup
+      - alert: QueueBacklog
+        expr: clipmachine_queue_depth > 100
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Message queue backlog"
+          description: "Queue depth exceeds 100 messages. Processing may be slow."
+
+  - name: clipmachine_platform
+    interval: 60s
+    rules:
+      # TikTok failures
+      - alert: TikTokUploadsFailing
+        expr: |
+          increase(clipmachine_clips_uploaded_total{platform="tiktok",status="failure"}[15m]) > 
+          increase(clipmachine_clips_uploaded_total{platform="tiktok",status="success"}[15m])
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "TikTok uploads mostly failing"
+          description: "More TikTok upload failures than successes in last 15 minutes."
+
+      # YouTube failures
+      - alert: YouTubeUploadsFailing
+        expr: |
+          increase(clipmachine_clips_uploaded_total{platform="youtube",status="failure"}[15m]) > 
+          increase(clipmachine_clips_uploaded_total{platform="youtube",status="success"}[15m])
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "YouTube uploads mostly failing"
+          description: "More YouTube upload failures than successes in last 15 minutes."

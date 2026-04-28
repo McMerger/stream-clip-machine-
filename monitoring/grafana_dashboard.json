@@ -1,0 +1,269 @@
+{
+    "annotations": {
+        "list": []
+    },
+    "editable": true,
+    "fiscalYearStartMonth": 0,
+    "graphTooltip": 0,
+    "id": null,
+    "links": [],
+    "liveNow": false,
+    "panels": [
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "color": {
+                        "mode": "palette-classic"
+                    },
+                    "unit": "short"
+                }
+            },
+            "gridPos": {
+                "h": 4,
+                "w": 6,
+                "x": 0,
+                "y": 0
+            },
+            "id": 1,
+            "options": {
+                "colorMode": "value",
+                "graphMode": "area",
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ]
+                }
+            },
+            "pluginVersion": "10.0.0",
+            "targets": [
+                {
+                    "expr": "clipmachine_active_streams",
+                    "refId": "A"
+                }
+            ],
+            "title": "Active Streams",
+            "type": "stat"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "gridPos": {
+                "h": 4,
+                "w": 6,
+                "x": 6,
+                "y": 0
+            },
+            "id": 2,
+            "targets": [
+                {
+                    "expr": "increase(clipmachine_clips_detected_total[1h])",
+                    "refId": "A"
+                }
+            ],
+            "title": "Clips Detected (1h)",
+            "type": "stat"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "gridPos": {
+                "h": 4,
+                "w": 6,
+                "x": 12,
+                "y": 0
+            },
+            "id": 3,
+            "targets": [
+                {
+                    "expr": "increase(clipmachine_clips_uploaded_total{status=\"success\"}[1h])",
+                    "refId": "A"
+                }
+            ],
+            "title": "Clips Uploaded (1h)",
+            "type": "stat"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "gridPos": {
+                "h": 4,
+                "w": 6,
+                "x": 18,
+                "y": 0
+            },
+            "id": 4,
+            "targets": [
+                {
+                    "expr": "histogram_quantile(0.95, rate(clipmachine_end_to_end_seconds_bucket[5m]))",
+                    "refId": "A"
+                }
+            ],
+            "title": "P95 Latency (s)",
+            "type": "stat"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "gridPos": {
+                "h": 8,
+                "w": 12,
+                "x": 0,
+                "y": 4
+            },
+            "id": 5,
+            "targets": [
+                {
+                    "expr": "rate(clipmachine_clips_detected_total[5m])",
+                    "legendFormat": "Detected",
+                    "refId": "A"
+                },
+                {
+                    "expr": "rate(clipmachine_clips_processed_total{status=\"success\"}[5m])",
+                    "legendFormat": "Processed",
+                    "refId": "B"
+                },
+                {
+                    "expr": "rate(clipmachine_clips_uploaded_total{status=\"success\"}[5m])",
+                    "legendFormat": "Uploaded",
+                    "refId": "C"
+                }
+            ],
+            "title": "Pipeline Throughput",
+            "type": "timeseries"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "gridPos": {
+                "h": 8,
+                "w": 12,
+                "x": 12,
+                "y": 4
+            },
+            "id": 6,
+            "targets": [
+                {
+                    "expr": "histogram_quantile(0.50, rate(clipmachine_end_to_end_seconds_bucket[5m]))",
+                    "legendFormat": "P50",
+                    "refId": "A"
+                },
+                {
+                    "expr": "histogram_quantile(0.95, rate(clipmachine_end_to_end_seconds_bucket[5m]))",
+                    "legendFormat": "P95",
+                    "refId": "B"
+                },
+                {
+                    "expr": "histogram_quantile(0.99, rate(clipmachine_end_to_end_seconds_bucket[5m]))",
+                    "legendFormat": "P99",
+                    "refId": "C"
+                }
+            ],
+            "title": "End-to-End Latency",
+            "type": "timeseries"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "gridPos": {
+                "h": 8,
+                "w": 8,
+                "x": 0,
+                "y": 12
+            },
+            "id": 7,
+            "targets": [
+                {
+                    "expr": "rate(clipmachine_clips_uploaded_total{platform=\"tiktok\",status=\"success\"}[5m])",
+                    "legendFormat": "TikTok",
+                    "refId": "A"
+                },
+                {
+                    "expr": "rate(clipmachine_clips_uploaded_total{platform=\"youtube\",status=\"success\"}[5m])",
+                    "legendFormat": "YouTube",
+                    "refId": "B"
+                }
+            ],
+            "title": "Uploads by Platform",
+            "type": "timeseries"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "gridPos": {
+                "h": 8,
+                "w": 8,
+                "x": 8,
+                "y": 12
+            },
+            "id": 8,
+            "targets": [
+                {
+                    "expr": "rate(clipmachine_errors_total[5m])",
+                    "legendFormat": "{{service}} - {{type}}",
+                    "refId": "A"
+                }
+            ],
+            "title": "Errors by Service",
+            "type": "timeseries"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "gridPos": {
+                "h": 8,
+                "w": 8,
+                "x": 16,
+                "y": 12
+            },
+            "id": 9,
+            "targets": [
+                {
+                    "expr": "clipmachine_virality_score",
+                    "refId": "A"
+                }
+            ],
+            "title": "Virality Score Distribution",
+            "type": "histogram"
+        }
+    ],
+    "refresh": "10s",
+    "schemaVersion": 38,
+    "style": "dark",
+    "tags": [
+        "clipmachine",
+        "streaming"
+    ],
+    "templating": {
+        "list": []
+    },
+    "time": {
+        "from": "now-1h",
+        "to": "now"
+    },
+    "timepicker": {},
+    "timezone": "",
+    "title": "Stream Clip Machine",
+    "uid": "clipmachine-main",
+    "version": 1,
+    "weekStart": ""
+}

@@ -1,0 +1,37 @@
+# Stream Watcher Service - Requirements
+# Python 3.11+
+
+# Core dependencies
+streamlink>=6.5.0
+aiohttp>=3.9.0
+asyncio>=3.4.3
+
+# RabbitMQ
+aio-pika>=9.3.0
+
+# Video processing
+ffmpeg-python>=0.2.0
+av>=12.0.0  # PyAV for fast video handling
+
+# GPU acceleration (optional but recommended)
+cupy-cuda12x>=13.0.0  # For CUDA 12.x
+
+# API clients
+twitchAPI>=4.0.0
+
+# Utilities
+pydantic>=2.5.0
+python-dotenv>=1.0.0
+structlog>=24.1.0
+
+# Performance
+uvloop>=0.19.0  # Faster event loop on Linux
+orjson>=3.9.0   # Faster JSON
+
+# Testing
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
+
+# Testing
+pytest>=8.0.0
+pytest-asyncio>=0.23.0

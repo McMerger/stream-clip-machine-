@@ -1,0 +1,8 @@
+E:\Stream Clip Machine\services\distributor\src\main\java\com\clipmachine\config\AppConfig.java
+E:\Stream Clip Machine\services\distributor\src\main\java\com\clipmachine\upload\YouTubeUploader.java
+E:\Stream Clip Machine\services\distributor\src\main\java\com\clipmachine\scheduler\AutoPostScheduler.java
+E:\Stream Clip Machine\services\distributor\src\main\java\com\clipmachine\messaging\RabbitMQConsumer.java
+E:\Stream Clip Machine\services\distributor\src\main\java\com\clipmachine\messaging\RabbitMQPublisher.java
+E:\Stream Clip Machine\services\distributor\src\main\java\com\clipmachine\Application.java
+E:\Stream Clip Machine\services\distributor\src\main\java\com\clipmachine\upload\UploadResult.java
+E:\Stream Clip Machine\services\distributor\src\main\java\com\clipmachine\upload\TikTokUploader.java

@@ -1,0 +1,55 @@
+# Prometheus Configuration for Stream Clip Machine
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - alertmanager:9093
+
+rule_files:
+  - /etc/prometheus/alertmanager_rules.yaml
+
+scrape_configs:
+  # Gateway service
+  - job_name: 'gateway'
+    static_configs:
+      - targets: ['gateway:8080']
+    metrics_path: /metrics
+
+  # Stream Watcher metrics (if exposed)
+  - job_name: 'stream-watcher'
+    static_configs:
+      - targets: ['stream-watcher:8000']
+    metrics_path: /metrics
+
+  # AI Detector metrics
+  - job_name: 'ai-detector'
+    static_configs:
+      - targets: ['ai-detector:8001']
+    metrics_path: /metrics
+
+  # Distributor metrics
+  - job_name: 'distributor'
+    static_configs:
+      - targets: ['distributor:8002']
+    metrics_path: /actuator/prometheus
+
+  # RabbitMQ
+  - job_name: 'rabbitmq'
+    static_configs:
+      - targets: ['rabbitmq:15692']
+    metrics_path: /metrics
+
+  # PostgreSQL exporter
+  - job_name: 'postgres'
+    static_configs:
+      - targets: ['postgres-exporter:9187']
+
+  # Redis exporter
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['redis-exporter:9121']

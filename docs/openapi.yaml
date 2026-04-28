@@ -1,0 +1,338 @@
+openapi: 3.0.3
+info:
+  title: Stream Clip Machine API
+  description: |
+    Fully autonomous viral stream clipping system.
+    
+    Features:
+    - 24/7 stream watching
+    - AI-powered viral moment detection
+    - GPU-accelerated video processing
+    - Automatic multi-platform upload
+  version: 1.0.0
+  contact:
+    name: API Support
+  license:
+    name: MIT
+
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Local development
+
+tags:
+  - name: Streamers
+    description: Manage streamers to watch
+  - name: Streams
+    description: Active stream operations
+  - name: Clips
+    description: Clip management and uploads
+  - name: Analytics
+    description: Performance and revenue analytics
+
+paths:
+  /streamers:
+    get:
+      tags: [Streamers]
+      summary: List all streamers
+      responses:
+        '200':
+          description: List of streamers
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  streamers:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Streamer'
+    post:
+      tags: [Streamers]
+      summary: Add a streamer to watch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, platform, channel]
+              properties:
+                name:
+                  type: string
+                  example: "xQc"
+                platform:
+                  type: string
+                  enum: [twitch, youtube, kick]
+                channel:
+                  type: string
+                  example: "xqc"
+      responses:
+        '201':
+          description: Streamer added
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  id:
+                    type: integer
+
+  /streamers/{id}:
+    delete:
+      tags: [Streamers]
+      summary: Remove a streamer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Streamer removed
+
+  /streams/{id}/start:
+    post:
+      tags: [Streams]
+      summary: Start watching a stream
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Started watching
+
+  /streams/{id}/stop:
+    post:
+      tags: [Streams]
+      summary: Stop watching a stream
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Stopped watching
+
+  /streams/active:
+    get:
+      tags: [Streams]
+      summary: List active streams
+      responses:
+        '200':
+          description: Active streams
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  active_streams:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ActiveStream'
+
+  /clips:
+    get:
+      tags: [Clips]
+      summary: List all clips
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, processing, ready, uploaded]
+      responses:
+        '200':
+          description: List of clips
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  clips:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Clip'
+
+  /clips/{id}:
+    get:
+      tags: [Clips]
+      summary: Get clip details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Clip details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClipDetail'
+
+  /clips/{id}/upload:
+    post:
+      tags: [Clips]
+      summary: Upload clip to platforms
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [platforms]
+              properties:
+                platforms:
+                  type: array
+                  items:
+                    type: string
+                    enum: [tiktok, youtube, instagram]
+      responses:
+        '202':
+          description: Upload queued
+
+  /analytics/overview:
+    get:
+      tags: [Analytics]
+      summary: Get analytics overview
+      responses:
+        '200':
+          description: Analytics data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalyticsOverview'
+
+  /analytics/revenue:
+    get:
+      tags: [Analytics]
+      summary: Get revenue statistics
+      responses:
+        '200':
+          description: Revenue data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RevenueStats'
+
+components:
+  schemas:
+    Streamer:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        platform:
+          type: string
+        channel:
+          type: string
+        active:
+          type: boolean
+
+    ActiveStream:
+      type: object
+      properties:
+        id:
+          type: string
+        streamer:
+          type: string
+        platform:
+          type: string
+        viewers:
+          type: integer
+        started_at:
+          type: string
+          format: date-time
+        clips_count:
+          type: integer
+
+    Clip:
+      type: object
+      properties:
+        id:
+          type: string
+        streamer:
+          type: string
+        title:
+          type: string
+        virality_score:
+          type: number
+        status:
+          type: string
+        views:
+          type: integer
+
+    ClipDetail:
+      allOf:
+        - $ref: '#/components/schemas/Clip'
+        - type: object
+          properties:
+            transcript:
+              type: string
+            controversy_score:
+              type: number
+            shock_score:
+              type: number
+            hype_score:
+              type: number
+            social_discussion_score:
+              type: number
+            hashtags:
+              type: array
+              items:
+                type: string
+
+    AnalyticsOverview:
+      type: object
+      properties:
+        total_clips:
+          type: integer
+        total_views:
+          type: integer
+        avg_virality_score:
+          type: number
+        clips_today:
+          type: integer
+        active_streamers:
+          type: integer
+        estimated_revenue:
+          type: string
+
+    RevenueStats:
+      type: object
+      properties:
+        total_revenue:
+          type: string
+        monthly_revenue:
+          type: string
+        by_platform:
+          type: object
+          additionalProperties:
+            type: string

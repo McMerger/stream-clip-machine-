@@ -1,0 +1,81 @@
+# Stream Clip Machine - Streamers Configuration
+
+streamers:
+  # High-priority streamers (watch first when multiple are live)
+  - name: "xQc"
+    platform: twitch
+    channel_id: "xqc"
+    priority: 10
+    clip_threshold: 70
+    max_clips_per_stream: 15
+    categories:
+      - just_chatting
+      - gaming
+    
+  - name: "Kai Cenat"
+    platform: twitch
+    channel_id: "kaicenat"
+    priority: 10
+    clip_threshold: 65
+    max_clips_per_stream: 20
+    categories:
+      - just_chatting
+      - irl
+
+  - name: "Asmongold"
+    platform: twitch
+    channel_id: "asmongold"
+    priority: 8
+    clip_threshold: 75
+    max_clips_per_stream: 10
+    categories:
+      - just_chatting
+      - gaming
+
+  - name: "Pokimane"
+    platform: twitch
+    channel_id: "pokimane"
+    priority: 7
+    clip_threshold: 70
+    max_clips_per_stream: 10
+    categories:
+      - just_chatting
+
+  # YouTube streamers
+  - name: "IShowSpeed"
+    platform: youtube
+    channel_id: "UCpXMXFLwCaORoMWckTNXMqQ"
+    priority: 9
+    clip_threshold: 65
+    max_clips_per_stream: 15
+
+  # Kick streamers
+  - name: "Adin Ross"
+    platform: kick
+    channel_id: "adinross"
+    priority: 8
+    clip_threshold: 60
+    max_clips_per_stream: 20
+
+# Detector settings per streamer category
+categories:
+  just_chatting:
+    controversy_weight: 0.30
+    shock_weight: 0.20
+    hype_weight: 0.10
+    social_discussion_weight: 0.25
+    engagement_bait_weight: 0.15
+    
+  gaming:
+    controversy_weight: 0.15
+    shock_weight: 0.25
+    hype_weight: 0.35
+    social_discussion_weight: 0.15
+    engagement_bait_weight: 0.10
+    
+  irl:
+    controversy_weight: 0.25
+    shock_weight: 0.30
+    hype_weight: 0.15
+    social_discussion_weight: 0.20
+    engagement_bait_weight: 0.10

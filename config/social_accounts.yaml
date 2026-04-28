@@ -1,0 +1,68 @@
+# Stream Clip Machine - Social Media Accounts Configuration
+
+accounts:
+  tiktok:
+    - name: "ClipMachine_Main"
+      enabled: true
+      priority: 1
+      daily_limit: 50
+      # OAuth tokens stored in database/env
+
+    - name: "ClipMachine_Gaming"
+      enabled: true
+      priority: 2
+      daily_limit: 50
+      # For gaming-specific clips
+
+  youtube:
+    - name: "ViralClips"
+      enabled: true
+      priority: 1
+      daily_limit: 30
+      # OAuth refresh token in env
+
+    - name: "StreamMoments"
+      enabled: true
+      priority: 2
+      daily_limit: 30
+      # Backup account
+
+  instagram:
+    - name: "clipmachine"
+      enabled: false  # Requires manual setup
+      priority: 1
+      daily_limit: 25
+
+# Posting strategy
+posting:
+  # Post to all platforms simultaneously for speed
+  parallel_upload: true
+  
+  # Rotate accounts to avoid rate limits
+  account_rotation: true
+  
+  # Maximum time to wait before posting (seconds)
+  max_post_delay: 30
+  
+  # Optimal posting times (hours in UTC)
+  optimal_times:
+    tiktok: [12, 15, 18, 21, 0, 3]
+    youtube: [14, 15, 16, 17, 18, 21]
+    instagram: [11, 13, 19, 20, 21]
+  
+  # Use optimal times or post immediately
+  use_optimal_times: false  # Set to true for scheduled posting
+
+# Rate limits (platform-imposed)
+rate_limits:
+  tiktok:
+    requests_per_minute: 10
+    uploads_per_day: 50
+    
+  youtube:
+    requests_per_minute: 100
+    uploads_per_day: 100
+    
+  instagram:
+    requests_per_hour: 200
+    uploads_per_day: 25
